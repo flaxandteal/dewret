@@ -164,8 +164,9 @@ class FunctionAnalyser:
             if isinstance(typ, str):
                 typ = get_type_hints(self.fn, include_extras=True).get(arg)
         elif exhaustive:
-            if anns := get_type_hints(
-                sys.modules[self.fn.__module__], include_extras=True
+            module = sys.modules.get(self.fn.__module__)
+            if module is not None and (
+                anns := get_type_hints(module, include_extras=True)
             ):
                 if typ := anns.get(arg):
                     ...
